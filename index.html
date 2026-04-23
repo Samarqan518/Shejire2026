@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="kk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Шежіре Анкета PRO</title><style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0b1220;
+    color:#fff;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+h1{text-align:center;}
+.card{
+    background:#111827;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+label{display:block;margin-top:10px;font-weight:bold;}
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:8px;
+    border:none;
+}
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#22c55e;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{background:#16a34a;}
+.levels{
+    max-height:450px;
+    overflow:auto;
+    padding-right:5px;
+}
+small{opacity:0.7;}
+
+#result{
+    background:#0f172a;
+    padding:15px;
+    border-radius:10px;
+}
+</style></head>
+<body><div class="container" id="content"><h1>📜 Шежіре Толтыру (200 атаға дейін)</h1><div class="card" style="text-align:center; background:linear-gradient(135deg,#1e293b,#0f172a); border:1px solid #334155;">
+<h2 style="margin:0; font-size:22px; letter-spacing:1px;">
+🌿 <span style="color:#22c55e;">Абақ Керей</span>
+</h2>
+<p style="margin:8px 0 0 0; opacity:0.8; font-size:14px;">Шежіре бастауы – қасиетті ата жол</p>
+<input value="Керей - Абақ" disabled style="margin-top:10px; text-align:center; font-weight:bold; color:#fff; background:#0f172a; border:1px solid #334155;" />
+</div><div class="card">
+<h3>👨‍👩‍👧‍👦 Аталар тізімі (макс 200)</h3>
+<div id="levels" class="levels"></div>
+<button onclick="addLevel()">+ Ата қосу</button>
+</div><div class="card">
+<button onclick="sendWhatsApp()">📲 WhatsApp жіберу</button>
+<small>Нөмір: 77077300952</small>
+</div><div class="card" id="result" style="display:none;"></div></div><script>
+const max=200;
+const levels=document.getElementById('levels');
+
+function addLevel(){
+    let count=levels.children.length;
+    if(count>=max){alert('200 ата шегі');return;}
+
+    let input=document.createElement('input');
+    input.placeholder=(count+1)+'-ата';
+    input.id='lvl'+count;
+    levels.appendChild(input);
+}
+
+function collectData(){
+    let text="ШЕЖІРЕ (Керей - Абақ):\n";
+
+    for(let i=0;i<levels.children.length;i++){
+        let val=levels.children[i].value;
+        if(val) text+=(i+1)+"-ата: "+val+"\n";
+    }
+    return text;
+}
+
+function sendWhatsApp(){
+    let text=collectData().replace(/\n/g,'%0A');
+    window.open("https://wa.me/77077300952?text="+text,'_blank');
+}
+
+,
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(opt).from(element).save();
+}
+
+</script></body>
+</html>
